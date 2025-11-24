@@ -1,0 +1,37 @@
+#include <stdio.h>
+int compare(char a[], char b[]) {
+    int i = 0;
+    while (a[i] != '\0' && b[i] != '\0') {
+        if (a[i] != b[i]) {
+            return a[i] - b[i];
+        }
+        i++;
+    }
+    return a[i] - b[i];
+}
+void copy(char src[], char dest[]) {
+    int i = 0;
+    while (src[i] != '\0') {
+        dest[i] = src[i];
+        i++;
+    }
+    dest[i] = '\0'; 
+}
+int main() {
+    char s1[100], s2[100], resultcopy[100];
+    int result;
+    printf("Enter first string: ");
+    scanf("%s", s1);
+    printf("Enter second string: ");
+    scanf("%s", s2);
+    result = compare(s1, s2);
+    if (result == 0)
+        printf("Both people climbing are at the same level \n");
+    else if (result > 0)
+        printf("Firstperson climbing is ahead \n");
+    else 
+        printf("Second person climbing is ahead \n");
+        copy(s1,resultcopy);
+        printf("string copied");
+    return 0;
+}
